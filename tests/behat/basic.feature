@@ -14,7 +14,7 @@ Feature: Tiny editor components for learning
     And the following "activities" exist:
         | activity | name      | intro     | introformat | course | contentformat | idnumber |
         | page     | PageName1 | PageDesc1 | 1           | C1     | 1             | 1        |
-  @javascript @external
+  @javascript
   Scenario: TinyMCE can be used to embed an C4L Content
     And I am on the PageName1 "page activity editing" page logged in as admin
     And I click on the "C4L" button for the "Page content" TinyMCE editor
