@@ -26,7 +26,6 @@ use tiny_c4l\local\core_catalogue;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \tiny_c4l\local\core_catalogue
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\local\core_catalogue::class)]
 final class core_catalogue_test extends \basic_testcase {
     /**
      * Moving the definitions from JavaScript to PHP changed none of them.

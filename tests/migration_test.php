@@ -27,7 +27,6 @@ use tiny_c4l\local\registry;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \tiny_c4l\local\migration
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\local\migration::class)]
 final class migration_test extends \advanced_testcase {
     /**
      * Put the site in the state a 3.3 site is in just after its tables are created.

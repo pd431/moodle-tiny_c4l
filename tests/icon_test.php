@@ -26,7 +26,6 @@ use tiny_c4l\local\icon;
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \tiny_c4l\local\icon
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\local\icon::class)]
 final class icon_test extends \basic_testcase {
     /**
      * The site's own Font Awesome list can be read.

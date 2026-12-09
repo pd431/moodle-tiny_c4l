@@ -33,14 +33,6 @@ use tiny_c4l\local\registry;
  * @covers     \tiny_c4l\external\delete_category
  * @covers     \tiny_c4l\external\delete_component
  */
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\manage_api::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\get_manage_state::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\move_component::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\move_category::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\set_component_visible::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\set_component_audience::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\delete_category::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\delete_component::class)]
 final class manage_services_test extends \advanced_testcase {
     /**
      * Every service with arguments that would work for an admin.
