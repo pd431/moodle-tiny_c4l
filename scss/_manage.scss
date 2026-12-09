@@ -1,0 +1,23 @@
+// The manage components screen (site administration).
+
+.tiny_c4l-manage {
+    [data-drag-type="move"] {
+        cursor: move;
+    }
+
+    .tiny_c4l-components td {
+        vertical-align: middle;
+    }
+
+    .tiny_c4l-col-audience {
+        width: 14rem;
+    }
+
+    .tiny_c4l-col-actions {
+        width: 12rem;
+    }
+}
+
+.tiny_c4l-iconpreview .icon {
+    font-size: 1.25rem;
+}
