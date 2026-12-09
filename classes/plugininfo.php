@@ -113,24 +113,7 @@ class plugininfo extends plugin implements
         $customcomponents = [];
         if ($config->customcompcount > 0) {
             $context = \context_system::instance();
-            $customfiles = [];
-            if ($config->customimagesbank) {
-                // Get filearea.
-                $fs = get_file_storage();
-
-                // Get all files from filearea.
-                $files = $fs->get_area_files(
-                    $context->id,
-                    'tiny_c4l',
-                    'customimagesbank',
-                    false,
-                    'itemid',
-                    false
-                );
-                foreach ($files as $file) {
-                    $customfiles[$file->get_filename()] = $file;
-                }
-            }
+            $customfiles = $config->customimagesbank ? local\custom_html::image_bank() : [];
             for ($i = 1; $i <= $config->customcompcount; $i++) {
                 $compcode   = "customcompcode{$i}";
                 $compenable = "customcompenable{$i}";
@@ -159,41 +142,7 @@ class plugininfo extends plugin implements
                         $icon = $OUTPUT->image_url('c4l_customcomponent_icon', 'tiny_c4l');
                     }
 
-                    // Replace {} before searching for images and cleaning code (FORMAT_HTML).
-                    $html = str_replace('{{CUSTOMCLASS}}', '~~CUSTOMCLASS~~', $config->$compcode);
-                    $html = str_replace('{{PLACEHOLDER}}', '~~PLACEHOLDER~~', $html);
-
-                    // Set url images.
-                    $html = preg_replace_callback(
-                        '/{{([^}]*)}}/',
-                        function ($matches) use ($customfiles) {
-                            if (isset($matches[1]) && isset($customfiles[$matches[1]])) {
-                                $file = $customfiles[$matches[1]];
-                                $fileurl = \moodle_url::make_pluginfile_url(
-                                    $file->get_contextid(),
-                                    $file->get_component(),
-                                    $file->get_filearea(),
-                                    $file->get_itemid(),
-                                    $file->get_filepath(),
-                                    $file->get_filename(),
-                                    false
-                                )->out();
-
-                                return $fileurl;
-                            } else {
-                                return '';
-                            }
-                        },
-                        $html
-                    );
-
-                    // Clean HTML code.
-                    $html = format_text($html, FORMAT_HTML);
-                    $html = preg_replace('/ style=("|\')(.*?)("|\')/', '', $html);
-
-                    // Restore {}.
-                    $html = str_replace('~~CUSTOMCLASS~~', '{{CUSTOMCLASS}}', $html);
-                    $html = str_replace('~~PLACEHOLDER~~', '{{PLACEHOLDER}}', $html);
+                    $html = local\custom_html::prepare($config->$compcode, $customfiles);
 
                     $key = count($customcomponents);
                     $customcomponents[$key]['id'] = $i;
