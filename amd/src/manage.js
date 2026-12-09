@@ -46,6 +46,13 @@ const redraw = response => Templates.renderForPromise('tiny_c4l/manage_list', JS
     .then(({html, js}) => Templates.replaceNodeContents(document.getElementById(rootId), html, js));
 
 /**
+ * Draw the list again as the site has it.
+ *
+ * @returns {Promise}
+ */
+const refresh = () => Ajax.call([{methodname: 'tiny_c4l_get_manage_state', args: {}}])[0].then(redraw).catch(() => null);
+
+/**
  * Call one of the screen's web services, then redraw the list from its answer.
  *
  * @param {String} method Name of the service, without the tiny_c4l_ prefix.
@@ -57,9 +64,9 @@ const save = (method, args) => {
     return Ajax.call([{methodname: 'tiny_c4l_' + method, args}])[0]
         .then(redraw)
         .catch(error => {
-            // Put the list back as the site has it, then say what went wrong.
-            Ajax.call([{methodname: 'tiny_c4l_get_manage_state', args: {}}])[0].then(redraw).catch(() => null);
-            return Notification.exception(error);
+            // Say what went wrong, then put the list back as the site has it.
+            Notification.exception(error);
+            return refresh();
         })
         .then(pending.resolve);
 };
@@ -88,10 +95,10 @@ const deleteCategory = async(category) => {
         const label = document.createElement('label');
         label.textContent = moveLabel;
         label.htmlFor = 'tiny_c4l-deletetarget';
-        label.className = 'me-2 mr-2';
+        label.className = 'tiny_c4l-deletetargetlabel';
         select = document.createElement('select');
         select.id = 'tiny_c4l-deletetarget';
-        select.className = 'custom-select form-select w-auto';
+        select.className = 'tiny_c4l-select';
         document.querySelectorAll('#' + rootId + ' .tiny_c4l-category').forEach(other => {
             if (other !== category) {
                 select.add(new Option(other.dataset.categoryName, other.dataset.categoryId));

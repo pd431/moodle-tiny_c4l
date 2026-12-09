@@ -59,9 +59,9 @@
     {{#categories}}
     <div class="tiny_c4l-category mb-4" data-category-id="{{id}}" data-category-name="{{name}}" data-has-components="{{#hascomponents}}1{{/hascomponents}}">
         <div class="d-flex align-items-center border-bottom py-2">
-            <span class="tiny_c4l-movecategory me-2 mr-2"><span tabindex="0" role="button" aria-haspopup="true" data-drag-type="move" title="{{movetitle}}" aria-label="{{movetitle}}">{{#pix}} i/dragdrop, core {{/pix}}</span></span>
+            <span class="tiny_c4l-movecategory"><span tabindex="0" role="button" aria-haspopup="true" data-drag-type="move" title="{{movetitle}}" aria-label="{{movetitle}}">{{#pix}} i/dragdrop, core {{/pix}}</span></span>
             <h3 class="h4 mb-0">{{{nameeditable}}}</h3>
-            <span class="text-muted small ms-3 ml-3 flex-grow-1">{{count}}</span>
+            <span class="tiny_c4l-count text-muted small flex-grow-1">{{count}}</span>
             {{#candelete}}
             <button type="button" class="btn btn-link btn-icon icon-no-margin" data-action="deletecategory" title="{{deletetitle}}" aria-label="{{deletetitle}}">
                 {{#pix}} t/delete, core {{/pix}}
@@ -73,26 +73,26 @@
                 <tr>
                     <th scope="col">{{#str}} component, tiny_c4l {{/str}}</th>
                     <th scope="col" class="tiny_c4l-col-audience">{{#str}} whocanuse, tiny_c4l {{/str}}</th>
-                    <th scope="col" class="tiny_c4l-col-actions text-end text-right">{{#str}} actions {{/str}}</th>
+                    <th scope="col" class="tiny_c4l-col-actions">{{#str}} actions {{/str}}</th>
                 </tr>
             </thead>
             <tbody>
                 {{#components}}
                 <tr class="tiny_c4l-component{{#hidden}} dimmed_text{{/hidden}}" data-component-id="{{id}}" data-component-name="{{name}}">
                     <td>
-                        <span class="tiny_c4l-movecomponent me-2 mr-2"><span tabindex="0" role="button" aria-haspopup="true" data-drag-type="move" title="{{movetitle}}" aria-label="{{movetitle}}">{{#pix}} i/dragdrop, core {{/pix}}</span></span>
+                        <span class="tiny_c4l-movecomponent"><span tabindex="0" role="button" aria-haspopup="true" data-drag-type="move" title="{{movetitle}}" aria-label="{{movetitle}}">{{#pix}} i/dragdrop, core {{/pix}}</span></span>
                         <span class="tiny_c4l-component-name">{{name}}</span>
-                        {{#custom}}<span class="badge bg-secondary text-dark badge-secondary ms-2 ml-2">{{#str}} custom, tiny_c4l {{/str}}</span>{{/custom}}
-                        {{#hidden}}<span class="badge bg-dark text-white badge-dark ms-2 ml-2">{{#str}} hidden, tiny_c4l {{/str}}</span>{{/hidden}}
+                        {{#custom}}<span class="badge tiny_c4l-badge tiny_c4l-badge-custom">{{#str}} custom, tiny_c4l {{/str}}</span>{{/custom}}
+                        {{#hidden}}<span class="badge tiny_c4l-badge tiny_c4l-badge-hidden">{{#str}} hidden, tiny_c4l {{/str}}</span>{{/hidden}}
                     </td>
                     <td class="tiny_c4l-col-audience">
-                        <label class="sr-only visually-hidden" for="tiny_c4l-audience-{{id}}">{{audiencetitle}}</label>
-                        <select class="custom-select form-select" id="tiny_c4l-audience-{{id}}" data-action="audience">
+                        <label class="tiny_c4l-sronly" for="tiny_c4l-audience-{{id}}">{{audiencetitle}}</label>
+                        <select class="tiny_c4l-select" id="tiny_c4l-audience-{{id}}" data-action="audience">
                             <option value="0"{{#everyone}} selected{{/everyone}}>{{#str}} audienceeveryone, tiny_c4l {{/str}}</option>
                             <option value="1"{{#staff}} selected{{/staff}}>{{#str}} audiencestaff, tiny_c4l {{/str}}</option>
                         </select>
                     </td>
-                    <td class="tiny_c4l-col-actions text-end text-right text-nowrap">
+                    <td class="tiny_c4l-col-actions text-nowrap">
                         {{#hastargets}}
                         <div class="dropdown d-inline-block">
                             <button type="button" class="btn btn-link btn-icon icon-no-margin" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{movetotitle}}" aria-label="{{movetotitle}}">

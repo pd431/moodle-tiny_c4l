@@ -105,7 +105,7 @@ class component_form extends \moodleform {
         $mform->addGroup($radios, 'icontypegroup', get_string('icon'), '<br>', false);
         $mform->setDefault('icontype', 'fa');
 
-        $preview = \html_writer::tag('span', '', ['class' => 'tiny_c4l-iconpreview ms-2 ml-2', 'aria-hidden' => 'true']);
+        $preview = \html_writer::tag('span', '', ['class' => 'tiny_c4l-iconpreview', 'aria-hidden' => 'true']);
         $faname = [
             $mform->createElement('text', 'iconname', get_string('iconname', 'tiny_c4l'), ['size' => 30, 'maxlength' => 100]),
             $mform->createElement('static', 'iconpreview', '', $preview),
