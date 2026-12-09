@@ -24,26 +24,15 @@
 import {getPluginOptionName} from 'editor_tiny/options';
 import {pluginName} from './common';
 
-const isstudentName = getPluginOptionName(pluginName, 'isstudent');
-const allowedcompsName = getPluginOptionName(pluginName, 'allowedcomps');
 const showpreviewName = getPluginOptionName(pluginName, 'showpreview');
 const showdocsName = getPluginOptionName(pluginName, 'showdocs');
 const viewc4lName = getPluginOptionName(pluginName, 'viewc4l');
 const previewCSS = getPluginOptionName(pluginName, 'previewcss');
-const customComps = getPluginOptionName(pluginName, 'customcomps');
+const categoriesName = getPluginOptionName(pluginName, 'categories');
+const componentsName = getPluginOptionName(pluginName, 'components');
 
 export const register = (editor) => {
     const registerOption = editor.options.register;
-
-    registerOption(allowedcompsName, {
-        processor: 'array',
-        "default": [],
-    });
-
-    registerOption(isstudentName, {
-        processor: 'boolean',
-        "default":  false,
-    });
 
     registerOption(showpreviewName, {
         processor: 'boolean',
@@ -65,7 +54,12 @@ export const register = (editor) => {
         "default": '',
     });
 
-    registerOption(customComps, {
+    registerOption(categoriesName, {
+        processor: 'array',
+        "default": [],
+    });
+
+    registerOption(componentsName, {
         processor: 'array',
         "default": [],
     });
@@ -78,14 +72,6 @@ export const register = (editor) => {
  * @returns {object}
  */
 export const isC4LVisible = (editor) => editor.options.get(viewc4lName);
-
-/**
- * Get whether user is a student configuration for the Tiny C4L plugin.
- *
- * @param {TinyMCE} editor
- * @returns {object}
- */
-export const isStudent = (editor) => editor.options.get(isstudentName);
 
 /**
  * Get the preview visibility configuration for the Tiny C4L plugin.
@@ -104,20 +90,20 @@ export const showPreview = (editor) => editor.options.get(showpreviewName);
 export const showDocs = (editor) => editor.options.get(showdocsName);
 
 /**
- * Get components allowed at students configuration for the Tiny C4L plugin.
+ * Get the categories this user sees, in order.
  *
  * @param {TinyMCE} editor
- * @returns {object}
+ * @returns {object[]}
  */
-export const getallowedComponents = (editor) => editor.options.get(allowedcompsName);
+export const getCategories = (editor) => editor.options.get(categoriesName);
 
 /**
- * Get custom components configuration for the Tiny C4L plugin.
+ * Get the components this user sees, in order.
  *
  * @param {TinyMCE} editor
- * @returns {object}
+ * @returns {object[]}
  */
-export const getcustomComponents = (editor) => editor.options.get(customComps);
+export const getComponents = (editor) => editor.options.get(componentsName);
 
 /**
  * Get custom preview CSS configuration for the Tiny C4L plugin.

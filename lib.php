@@ -60,10 +60,7 @@ function tiny_c4l_pluginfile(
     $forcedownload,
     array $options = []
 ) {
-    $compicon = strpos($filearea, 'compicon') !== false;
-    $compimage = strpos($filearea, 'customimagesbank') !== false;
-
-    if ($context->contextlevel == CONTEXT_SYSTEM && ($compicon || $compimage)) {
+    if ($context->contextlevel == CONTEXT_SYSTEM && in_array($filearea, ['componenticon', 'customimagesbank'], true)) {
         // Get file.
         $fs = get_file_storage();
         $relativepath = implode('/', $args);
@@ -81,4 +78,27 @@ function tiny_c4l_pluginfile(
     } else {
         send_file_not_found();
     }
+}
+
+/**
+ * Rename a category from the manage components screen.
+ *
+ * @param string $itemtype
+ * @param int $itemid The category.
+ * @param string $newvalue
+ * @return \core\output\inplace_editable|null
+ */
+function tiny_c4l_inplace_editable($itemtype, $itemid, $newvalue) {
+    global $PAGE;
+
+    if ($itemtype !== 'categoryname') {
+        return null;
+    }
+    $context = context_system::instance();
+    $PAGE->set_context($context);
+    require_login();
+    require_capability('moodle/site:config', $context);
+
+    \tiny_c4l\local\registry::rename_category((int) $itemid, $newvalue);
+    return \tiny_c4l\output\manage_page::category_name_editable(\tiny_c4l\local\registry::categories()[$itemid]);
 }
