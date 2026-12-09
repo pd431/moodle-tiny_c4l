@@ -30,18 +30,20 @@
     Example context (json):
     {
         "elementid": "exampleId",
-        "filters" : [
-            {"name": "Contextual"},
-            {"type": "contextual"},
-            {"filterClass": ""}
+        "filters": [
+            {"name": "Contextual", "type": "contextual", "filterClass": "c4l-button-filter-enabled"}
         ],
         "buttons": [
-          {"id": "randomid"},
-          {"imageClass": "c4l-classname"},
-          {"name": "component name"},
-          {"htmlcode": "<div>Text</div>"}
+            {
+                "id": "tip",
+                "name": "Tip",
+                "type": "contextual",
+                "imageClass": "c4l-tip-icon",
+                "classComponent": "c4lv-tip",
+                "htmlcode": "<div>Text</div>"
+            }
         ],
-        "preview": "true"
+        "preview": true
     }
 }}
 {{< core/modal }}
