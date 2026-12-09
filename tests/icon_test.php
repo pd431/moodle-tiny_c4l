@@ -24,6 +24,7 @@ use tiny_c4l\local\icon;
  * @package    tiny_c4l
  * @copyright  2026 onwards the tiny_c4l contributors
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tiny_c4l\local\icon
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\local\icon::class)]
 final class icon_test extends \basic_testcase {

@@ -24,6 +24,7 @@ use tiny_c4l\local\core_catalogue;
  * @package    tiny_c4l
  * @copyright  2026 onwards the tiny_c4l contributors
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tiny_c4l\local\core_catalogue
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\local\core_catalogue::class)]
 final class core_catalogue_test extends \basic_testcase {

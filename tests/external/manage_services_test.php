@@ -24,6 +24,14 @@ use tiny_c4l\local\registry;
  * @package    tiny_c4l
  * @copyright  2026 onwards the tiny_c4l contributors
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @covers     \tiny_c4l\external\manage_api
+ * @covers     \tiny_c4l\external\get_manage_state
+ * @covers     \tiny_c4l\external\move_component
+ * @covers     \tiny_c4l\external\move_category
+ * @covers     \tiny_c4l\external\set_component_visible
+ * @covers     \tiny_c4l\external\set_component_audience
+ * @covers     \tiny_c4l\external\delete_category
+ * @covers     \tiny_c4l\external\delete_component
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\manage_api::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(\tiny_c4l\external\get_manage_state::class)]
