@@ -73,6 +73,7 @@ export const loadVariantPreferences = async(components) => {
                     }
                 });
             }
+            return variantPreferences;
     }).catch(Notification.exception);
 };
 

@@ -1,0 +1,80 @@
+// The manage components screen (site administration).
+// Spacing and alignment are set here, not with Bootstrap utility classes, because their names differ
+// between Moodle 4.5 (Bootstrap 4) and 5.x (Bootstrap 5).
+
+.tiny_c4l-manage {
+    [data-drag-type="move"] {
+        cursor: move;
+    }
+
+    .tiny_c4l-movecategory,
+    .tiny_c4l-movecomponent {
+        margin-inline-end: .5rem;
+    }
+
+    .tiny_c4l-count {
+        margin-inline-start: 1rem;
+    }
+
+    .tiny_c4l-components td {
+        vertical-align: middle;
+    }
+
+    .tiny_c4l-col-audience {
+        width: 14rem;
+    }
+
+    .tiny_c4l-col-actions {
+        width: 12rem;
+        text-align: end;
+    }
+
+    .tiny_c4l-badge {
+        margin-inline-start: .5rem;
+    }
+
+    .tiny_c4l-badge-custom {
+        background-color: #ced4da;
+        color: #1d2125;
+    }
+
+    .tiny_c4l-badge-hidden {
+        background-color: #343a40;
+        color: #fff;
+    }
+
+    .tiny_c4l-sronly {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+.tiny_c4l-select {
+    max-width: 100%;
+    padding: .375rem .75rem;
+    border: 1px solid #8f959e;
+    border-radius: .5rem;
+    background-color: #fff;
+    color: #1d2125;
+    font-size: .9375rem;
+    line-height: 1.5;
+}
+
+.tiny_c4l-deletetargetlabel {
+    margin-inline-end: .5rem;
+}
+
+.tiny_c4l-iconpreview {
+    margin-inline-start: .5rem;
+
+    .icon {
+        font-size: 1.25rem;
+    }
+}

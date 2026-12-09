@@ -1,0 +1,141 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tiny_c4l/manage_list
+
+    The categories of the picker, each with its components. Redrawn after every change.
+
+    Example context (json):
+    {
+        "categories": [
+            {
+                "id": 1,
+                "name": "Contextual",
+                "nameeditable": "Contextual",
+                "movetitle": "Move Contextual",
+                "deletetitle": "Delete Contextual",
+                "candelete": true,
+                "count": "1 component",
+                "hascomponents": true,
+                "components": [
+                    {
+                        "id": 3,
+                        "name": "Tip",
+                        "movetitle": "Move Tip",
+                        "deletetitle": "Delete Tip",
+                        "audiencetitle": "Who can use Tip",
+                        "movetotitle": "Move Tip to category",
+                        "edittitle": "Edit settings of Tip",
+                        "hidetitle": "Hide Tip",
+                        "showtitle": "Show Tip",
+                        "custom": false,
+                        "hidden": false,
+                        "everyone": true,
+                        "staff": false,
+                        "editurl": "#",
+                        "hastargets": true,
+                        "targets": [{"id": 2, "name": "Procedural"}]
+                    }
+                ]
+            }
+        ]
+    }
+}}
+<div class="tiny_c4l-categories">
+    {{#categories}}
+    <div class="tiny_c4l-category mb-4" data-category-id="{{id}}" data-category-name="{{name}}" data-has-components="{{#hascomponents}}1{{/hascomponents}}">
+        <div class="d-flex align-items-center border-bottom py-2">
+            <span class="tiny_c4l-movecategory"><span tabindex="0" role="button" aria-haspopup="true" data-drag-type="move" title="{{movetitle}}" aria-label="{{movetitle}}">{{#pix}} i/dragdrop, core {{/pix}}</span></span>
+            <h3 class="h4 mb-0">{{{nameeditable}}}</h3>
+            <span class="tiny_c4l-count text-muted small flex-grow-1">{{count}}</span>
+            {{#candelete}}
+            <button type="button" class="btn btn-link btn-icon icon-no-margin" data-action="deletecategory" title="{{deletetitle}}" aria-label="{{deletetitle}}">
+                {{#pix}} t/delete, core {{/pix}}
+            </button>
+            {{/candelete}}
+        </div>
+        <table class="generaltable fullwidth tiny_c4l-components mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">{{#str}} component, tiny_c4l {{/str}}</th>
+                    <th scope="col" class="tiny_c4l-col-audience">{{#str}} whocanuse, tiny_c4l {{/str}}</th>
+                    <th scope="col" class="tiny_c4l-col-actions">{{#str}} actions {{/str}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#components}}
+                <tr class="tiny_c4l-component{{#hidden}} dimmed_text{{/hidden}}" data-component-id="{{id}}" data-component-name="{{name}}">
+                    <td>
+                        <span class="tiny_c4l-movecomponent"><span tabindex="0" role="button" aria-haspopup="true" data-drag-type="move" title="{{movetitle}}" aria-label="{{movetitle}}">{{#pix}} i/dragdrop, core {{/pix}}</span></span>
+                        <span class="tiny_c4l-component-name">{{name}}</span>
+                        {{#custom}}<span class="badge tiny_c4l-badge tiny_c4l-badge-custom">{{#str}} custom, tiny_c4l {{/str}}</span>{{/custom}}
+                        {{#hidden}}<span class="badge tiny_c4l-badge tiny_c4l-badge-hidden">{{#str}} hidden, tiny_c4l {{/str}}</span>{{/hidden}}
+                    </td>
+                    <td class="tiny_c4l-col-audience">
+                        <label class="tiny_c4l-sronly" for="tiny_c4l-audience-{{id}}">{{audiencetitle}}</label>
+                        <select class="tiny_c4l-select" id="tiny_c4l-audience-{{id}}" data-action="audience">
+                            <option value="0"{{#everyone}} selected{{/everyone}}>{{#str}} audienceeveryone, tiny_c4l {{/str}}</option>
+                            <option value="1"{{#staff}} selected{{/staff}}>{{#str}} audiencestaff, tiny_c4l {{/str}}</option>
+                        </select>
+                    </td>
+                    <td class="tiny_c4l-col-actions text-nowrap">
+                        {{#hastargets}}
+                        <div class="dropdown d-inline-block">
+                            <button type="button" class="btn btn-link btn-icon icon-no-margin" data-toggle="dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{movetotitle}}" aria-label="{{movetotitle}}">
+                                <i class="icon fa fa-folder-open fa-fw" aria-hidden="true"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu-right dropdown-menu-end">
+                                <h6 class="dropdown-header">{{#str}} moveto, tiny_c4l {{/str}}</h6>
+                                {{#targets}}
+                                <a class="dropdown-item" href="#" data-action="movetocategory" data-category-id="{{id}}">{{name}}</a>
+                                {{/targets}}
+                            </div>
+                        </div>
+                        {{/hastargets}}
+                        {{#custom}}
+                        <a class="btn btn-link btn-icon icon-no-margin" href="{{editurl}}" title="{{edittitle}}" aria-label="{{edittitle}}">
+                            {{#pix}} i/settings, core {{/pix}}
+                        </a>
+                        {{/custom}}
+                        {{^hidden}}
+                        <button type="button" class="btn btn-link btn-icon icon-no-margin" data-action="hide" title="{{hidetitle}}" aria-label="{{hidetitle}}">
+                            {{#pix}} t/hide, core {{/pix}}
+                        </button>
+                        {{/hidden}}
+                        {{#hidden}}
+                        <button type="button" class="btn btn-link btn-icon icon-no-margin" data-action="show" title="{{showtitle}}" aria-label="{{showtitle}}">
+                            {{#pix}} t/show, core {{/pix}}
+                        </button>
+                        {{/hidden}}
+                        {{#custom}}
+                        <button type="button" class="btn btn-link btn-icon icon-no-margin" data-action="deletecomponent" title="{{deletetitle}}" aria-label="{{deletetitle}}">
+                            {{#pix}} t/delete, core {{/pix}}
+                        </button>
+                        {{/custom}}
+                    </td>
+                </tr>
+                {{/components}}
+                {{^components}}
+                <tr class="tiny_c4l-nocomponents">
+                    <td colspan="3" class="text-muted">{{#str}} nocomponents, tiny_c4l {{/str}}</td>
+                </tr>
+                {{/components}}
+            </tbody>
+        </table>
+    </div>
+    {{/categories}}
+</div>

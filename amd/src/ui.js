@@ -23,15 +23,13 @@
 
 import {component} from './common';
 import C4LModal from './modal';
-import {components as Components} from './components';
 import {get_strings as getStrings} from 'core/str';
 import {
-    isStudent,
-    getallowedComponents,
     showPreview,
     showDocs,
     getpreviewCSS,
-    getcustomComponents
+    getCategories,
+    getComponents
 } from './options';
 import ModalEvents from 'core/modal_events';
 import {
@@ -46,14 +44,13 @@ import {
 } from './variantslib';
 import Notification from 'core/notification';
 
-let userStudent = false;
 let previewC4L = true;
 let docsC4L = true;
-let allowedComponents = [];
+let Components = [];
+let Categories = [];
 let Contexts = [];
 let langStrings = {};
 let previewCSS = '';
-let customComponents = [];
 const compPrefix = 'c4lv-';
 const previewStylesId = 'c4l-preview-styles';
 
@@ -63,12 +60,12 @@ const previewStylesId = 'c4l-preview-styles';
  * @param {TinyMCE} editor
  */
 export const handleAction = async(editor) => {
-    userStudent = isStudent(editor);
     previewC4L = showPreview(editor);
     docsC4L = showDocs(editor);
-    customComponents = getcustomComponents(editor);
-    addCustomComponents();
-    allowedComponents = getallowedComponents(editor);
+    // The site decides which categories and components this user gets, and in what order.
+    Categories = getCategories(editor);
+    Contexts = Categories.map(category => category.type);
+    Components = getComponents(editor).map(prepareComponent);
     previewCSS = getpreviewCSS(editor);
     langStrings = await getAllStrings();
     loadVariantPreferences(Components).then(() => {
@@ -418,7 +415,7 @@ const getTemplateContext = async(editor, data) => {
     return Object.assign({}, {
         elementid: editor.id,
         buttons: await getButtons(editor),
-        filters: await getFilters(),
+        filters: getFilters(),
         preview: previewC4L,
         docs: docsC4L,
         showAside: previewC4L || docsC4L,
@@ -431,20 +428,12 @@ const getTemplateContext = async(editor, data) => {
  *
  * @returns {object} data
  */
-const getFilters = async() => {
-    const filters = [];
-    const stringValues = await getStrings(Contexts.map((key) => ({key, component})));
-
-    // Iterate over contexts.
-    Contexts.forEach((context, index) => {
-        filters.push({
-            name: stringValues[index],
-            type: context,
-            filterClass: index === 0 ? 'c4l-button-filter-enabled' : '',
-        });
-    });
-
-    return filters;
+const getFilters = () => {
+    return Categories.map((category, index) => ({
+        name: category.name,
+        type: category.type,
+        filterClass: index === 0 ? 'c4l-button-filter-enabled' : '',
+    }));
 };
 
 /**
@@ -463,57 +452,51 @@ const getButtons = (editor) => {
 
     // Iterate over components.
     Components.forEach((component) => {
-        if (!userStudent || (userStudent && allowedComponents.includes(component.name))) {
-            if (previewC4L) {
-                placeholder = (sel.length > 0 ? sel : component.text);
-                componentCode = component.code;
-                componentCode = componentCode.replace('{{PLACEHOLDER}}', placeholder);
-                // Return active variants for component.
-                variants = getVariantsClass(component.name);
+        if (previewC4L) {
+            placeholder = (sel.length > 0 ? sel : component.text);
+            componentCode = component.code;
+            componentCode = componentCode.replace('{{PLACEHOLDER}}', placeholder);
+            // Return active variants for component.
+            variants = getVariantsClass(component.name);
 
-                // Apply class variants and html to html component.
-                const variantsNode = document.createElement('span');
-                variantsNode.dataset.id = 'variantHTML-' + component.id;
-                if (variants.length > 0) {
-                    componentCode = componentCode.replace('{{VARIANTS}}', variants.join(' '));
-                    variantsNode.innerHTML = getVariantsHtml(component.name);
-                    componentCode = componentCode.replace('{{VARIANTSHTML}}', variantsNode.outerHTML);
-                } else {
-                    componentCode = componentCode.replace('{{VARIANTS}}', '');
-                    componentCode = componentCode.replace('{{VARIANTSHTML}}', variantsNode.outerHTML);
-                }
-
-                // Apply lang strings.
-                componentCode = applyLangStrings(componentCode);
+            // Apply class variants and html to html component.
+            const variantsNode = document.createElement('span');
+            variantsNode.dataset.id = 'variantHTML-' + component.id;
+            if (variants.length > 0) {
+                componentCode = componentCode.replace('{{VARIANTS}}', variants.join(' '));
+                variantsNode.innerHTML = getVariantsHtml(component.name);
+                componentCode = componentCode.replace('{{VARIANTSHTML}}', variantsNode.outerHTML);
+            } else {
+                componentCode = componentCode.replace('{{VARIANTS}}', '');
+                componentCode = componentCode.replace('{{VARIANTSHTML}}', variantsNode.outerHTML);
             }
 
-            // Save contexts.
-            if (Contexts.indexOf(component.type) === -1) {
-                Contexts.push(component.type);
-            }
+            // Apply lang strings.
+            componentCode = applyLangStrings(componentCode);
+        }
 
-            buttonText = component.type == 'custom' ? component.buttonname : langStrings.get(component.name);
+        buttonText = component.custom ? component.buttonname : langStrings.get(component.name);
 
-            // Process structured docs object.
-            const docsData = processDocsData(component.docs);
+        // Process structured docs object.
+        const docsData = processDocsData(component.docs);
 
-            buttons.push({
-                id: component.name,
-                name: buttonText,
-                type: component.type,
-                icon: component.icon ?? '',
-                imageClass: component.imageClass,
-                classComponent: compPrefix + component.name,
-                htmlcode: componentCode,
-                docsData: docsData,
-                css: component.css ?? '',
-                variants: getVariantsState(component.name, component.variants),
-            });
+        buttons.push({
+            id: component.name,
+            name: buttonText,
+            type: component.type,
+            icon: component.icon ?? '',
+            faicon: component.faicon ?? '',
+            imageClass: component.imageClass,
+            classComponent: compPrefix + component.name,
+            htmlcode: componentCode,
+            docsData: docsData,
+            css: component.css ?? '',
+            variants: getVariantsState(component.name, component.variants),
+        });
 
-            // Add class to hide button.
-            if (Contexts.indexOf(component.type) !== 0) {
-                buttons[buttons.length - 1].imageClass += ' c4l-hidden';
-            }
+        // Add class to hide button.
+        if (Contexts.indexOf(component.type) !== 0) {
+            buttons[buttons.length - 1].imageClass += ' c4l-hidden';
         }
     });
 
@@ -740,7 +723,7 @@ const getAllStrings = async() => {
     Components.forEach(element => {
 
         // Only add name from standard components.
-        if (element.name.indexOf("customcomp") == -1) {
+        if (!element.custom) {
             keys.push(element.name);
         }
 
@@ -793,27 +776,18 @@ const getAllStrings = async() => {
 };
 
 /**
- * Add custom components to standard components.
+ * Make a component from the site ready for the dialogue.
+ *
+ * @param  {object} definition
+ * @return {object} A copy the dialogue may change.
  */
-const addCustomComponents = () => {
-    if (customComponents.length > 0) {
-        customComponents.forEach(customcomp => {
-            if (Components.find(element => element.id == customcomp.id + 1000) == undefined) {
-                Components.push({
-                    id: customcomp.id + 1000,
-                    name: customcomp.name,
-                    buttonname: customcomp.buttonname,
-                    type: 'custom',
-                    imageClass: 'c4l-custom-icon',
-                    code: replaceCustomPlaceholders(customcomp),
-                    text: customcomp.text.length > 0 ? customcomp.text : '{{#textplaceholder}}',
-                    variants: customcomp.variants ? ["full-width"] : [],
-                    icon: customcomp.icon,
-                    css: customcomp.css
-                });
-            }
-        });
+const prepareComponent = (definition) => {
+    const prepared = Object.assign({}, definition);
+    if (prepared.custom) {
+        prepared.code = replaceCustomPlaceholders(prepared);
+        prepared.text = prepared.text.length > 0 ? prepared.text : '{{#textplaceholder}}';
     }
+    return prepared;
 };
 
 /**
@@ -824,7 +798,7 @@ const addCustomComponents = () => {
  */
 const replaceCustomPlaceholders = (component) => {
     let html = component.code;
-    const variants = component.variants ? " {{VARIANTS}}" : "";
+    const variants = component.variants.length > 0 ? " {{VARIANTS}}" : "";
     html = html.replace('{{CUSTOMCLASS}}', compPrefix + component.name + ' ' + compPrefix + "custom-component" + variants);
 
     return html;

@@ -1,0 +1,72 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tiny_c4l/manage
+
+    The manage components screen.
+
+    Example context (json):
+    {
+        "addcategoryurl": "#",
+        "addcomponenturl": "#",
+        "categories": [
+            {
+                "id": 1,
+                "name": "Contextual",
+                "nameeditable": "Contextual",
+                "movetitle": "Move Contextual",
+                "deletetitle": "Delete Contextual",
+                "candelete": true,
+                "count": "1 component",
+                "hascomponents": true,
+                "components": [
+                    {
+                        "id": 3,
+                        "name": "Tip",
+                        "movetitle": "Move Tip",
+                        "deletetitle": "Delete Tip",
+                        "audiencetitle": "Who can use Tip",
+                        "movetotitle": "Move Tip to category",
+                        "edittitle": "Edit settings of Tip",
+                        "hidetitle": "Hide Tip",
+                        "showtitle": "Show Tip",
+                        "custom": false,
+                        "hidden": false,
+                        "everyone": true,
+                        "staff": false,
+                        "editurl": "#",
+                        "hastargets": true,
+                        "targets": [{"id": 2, "name": "Procedural"}]
+                    }
+                ]
+            }
+        ]
+    }
+}}
+<p>{{#str}} manageintro, tiny_c4l {{/str}}</p>
+<div class="mb-4">
+    <a class="btn btn-primary" href="{{addcategoryurl}}">{{#str}} addcategory, tiny_c4l {{/str}}</a>
+    <a class="btn btn-secondary" href="{{addcomponenturl}}">{{#str}} addcomponent, tiny_c4l {{/str}}</a>
+</div>
+<div id="tiny_c4l-manage" class="tiny_c4l-manage">
+    {{> tiny_c4l/manage_list }}
+</div>
+{{#js}}
+    require(['tiny_c4l/manage'], function(manage) {
+        manage.init();
+    });
+{{/js}}
