@@ -8,6 +8,17 @@ Once the plugin is installed, a button and a menu item will be visible in the Ti
 
 The capability 'tiny/c4l:viewplugin' allows to configure the plugin visibility to any role.
 
+## Managing components
+
+Site administration → Plugins → Text editors → TinyMCE editor → Components for Learning (C4L) → Manage components.
+
+- **Categories** are the tabs of the picker. Add one with "Add category", rename it with the pencil, drag it to reorder, delete it with the bin. Deleting a category that still holds components asks which category they move to. The last category cannot be deleted.
+- **Components**, core or custom, can be hidden or shown (eye), dragged to another position or category, sent straight to a category with the "Move to category" menu, and set to "Everyone" or "Staff only". Staff are the users who can view the grader report where the editor is open.
+- **Custom components** are added with "Add custom component" and edited with the cog. Each has a name, HTML, an optional placeholder text, an icon (a Font Awesome icon name such as `fa-flask`, or an uploaded file) and optional variants. Its CSS class is `c4lv-customcompN`; the number is given once and never reused, so existing content keeps its styling.
+- Core components cannot be deleted, only hidden.
+
+Sites upgraded from 3.x keep their set-up: the two student settings become each component's "Everyone" or "Staff only", and the numbered custom components become rows on this screen with the same number, class, icon and content.
+
 ## Dark mode
 
 Moodle has no dark mode of its own, so the plugin follows Bootstrap's colour-mode attribute, which Boost already compiles: everything below applies when `data-bs-theme="dark"` is set on the `<html>` element.
